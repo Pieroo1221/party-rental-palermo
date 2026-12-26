@@ -1,16 +1,6 @@
 <!DOCTYPE html>
 <html lang="it" class="scroll-smooth dark">
 <head>
-    <script id="usercentrics-cmp" src="https://app.usercentrics.eu/browser-ui/latest/loader.js" data-settings-id="k4ek4jSTGNZZ_x" async></script>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH3Q6DSC91"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DH3Q6DSC91');
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Party Rent Palermo | Photo Booth, Audio Guestbook e luci eventi</title>
@@ -150,6 +140,110 @@
             z-index: 50;
         }
         .mobile-header-spacer { display: none; }
+        .cookie-consent[hidden] { display: none !important; }
+        .cookie-consent {
+            position: fixed;
+            z-index: 60;
+            right: 1rem;
+            bottom: calc(1rem + env(safe-area-inset-bottom));
+            left: 1rem;
+            max-width: 42rem;
+            margin-inline: auto;
+            font-family: 'Inter', sans-serif;
+        }
+        .cookie-consent-panel {
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1rem;
+            background: rgba(15, 23, 42, 0.97);
+            color: #f8fafc;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+        }
+        .cookie-consent h2 {
+            margin: 0 0 0.5rem;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+        .cookie-consent p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.8125rem;
+            line-height: 1.5;
+        }
+        .cookie-consent a {
+            color: #38bdf8;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .cookie-consent-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+            margin-top: 1rem;
+        }
+        .cookie-consent-actions button {
+            min-height: 44px;
+            padding: 0.625rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 0.75rem;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: none !important;
+        }
+        .cookie-consent-actions button:hover,
+        .cookie-consent-actions button:active { transform: none; }
+        .cookie-consent-actions .cookie-accept {
+            border-color: transparent;
+            background: linear-gradient(110deg, #ec4899, #8b5cf6);
+            color: #ffffff;
+        }
+        .cookie-consent-actions button:focus-visible,
+        .cookie-consent a:focus-visible,
+        .cookie-preferences-trigger:focus-visible {
+            outline: 2px solid #38bdf8;
+            outline-offset: 3px;
+        }
+        .cookie-preferences-trigger {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: #38bdf8;
+            font: inherit;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            cursor: pointer;
+        }
+        .whatsapp-fab {
+            position: fixed;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 40;
+            display: inline-flex;
+            width: 48px;
+            height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 50%;
+            background-color: #25D366;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+            transition: none !important;
+        }
+        .whatsapp-fab:hover,
+        .whatsapp-fab:active { transform: none; }
+        footer.site-footer { padding-bottom: 2rem; }
         .glass-header.glass-header {
             background: rgba(15, 23, 42, 0.78);
             -webkit-backdrop-filter: blur(16px);
@@ -256,7 +350,8 @@
             .site-header nav > .container > a:first-child {
                 grid-column: 2;
                 justify-self: center;
-                min-width: max-content;
+                min-width: 0;
+                max-width: 100%;
                 white-space: nowrap;
             }
             .site-header nav > .container > div:last-child {
@@ -295,10 +390,10 @@
                 gap: 0.25rem;
             }
             .site-header nav > .container > a:first-child > div > span:first-child {
-                font-size: 1rem;
+                font-size: clamp(0.875rem, 5vw, 1rem);
             }
             .site-header nav > .container > a:first-child > div > span:last-child {
-                font-size: 8px;
+                font-size: clamp(7px, 2.5vw, 8px);
                 letter-spacing: 0.02em;
             }
         }
@@ -310,6 +405,11 @@
             .site-header .container { padding-left: 0.75rem; padding-right: 0.75rem; }
             .site-header nav > .container { padding-top: 0.55rem; padding-bottom: 0.55rem; }
             .hero-section .container { padding-left: 1rem; padding-right: 1rem; }
+        }
+        @media (max-width: 767px) {
+            footer.site-footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+            .cookie-consent-actions { flex-direction: column-reverse; }
+            .cookie-consent-actions button { width: 100%; }
         }
     </style>
 </head>
@@ -851,7 +951,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-neon-dark border-t border-white/10 pt-12 pb-8 text-gray-400 text-xs">
+    <footer class="site-footer bg-neon-dark border-t border-white/10 pt-12 pb-8 text-gray-400 text-xs">
         <div class="container mx-auto px-4">
             <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
                 
@@ -894,13 +994,100 @@
             </div>
 
             <div class="border-t border-white/10 pt-6 text-center text-gray-500">
-                &copy; 2026 Party Rent Palermo - Tutti i diritti riservati. <a href="privacy.html" class="text-neon-cyan hover:text-white underline underline-offset-2">Privacy</a>
+                &copy; 2026 Party Rent Palermo - Tutti i diritti riservati.
+                <a href="privacy.html" class="text-neon-cyan hover:text-white underline underline-offset-2">Privacy</a>
+                <span aria-hidden="true">·</span>
+                <button id="cookie-preferences-trigger" type="button" class="cookie-preferences-trigger">Preferenze cookie</button>
             </div>
         </div>
     </footer>
 
+    <a class="whatsapp-fab" href="https://wa.me/393914795664?text=Ciao%2C%20vorrei%20un%20preventivo%20per%20un%20evento%20a%20" target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+    </a>
+
+    <aside id="cookie-consent" class="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+        <div class="cookie-consent-panel">
+            <h2 id="cookie-consent-title">Preferenze cookie</h2>
+            <p id="cookie-consent-description">
+                Usiamo solo le tecnologie necessarie per il funzionamento del sito. Con il tuo consenso abiliti Google Analytics per misurazioni statistiche. La scelta viene salvata sul dispositivo e puoi modificarla in qualsiasi momento dal footer. <a href="privacy.html">Leggi l'informativa privacy</a>.
+            </p>
+            <div class="cookie-consent-actions">
+                <button id="cookie-accept-necessary" type="button">Solo necessari</button>
+                <button id="cookie-accept-all" class="cookie-accept" type="button">Accetta</button>
+            </div>
+        </div>
+    </aside>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        const analyticsMeasurementId = 'G-DH3Q6DSC91';
+        const cookiePreferenceKey = 'party-rental-palermo-cookie-preference';
+        const cookieConsentBanner = document.getElementById('cookie-consent');
+        const cookiePreferencesTrigger = document.getElementById('cookie-preferences-trigger');
+        let analyticsAllowed = false;
+        let analyticsInitialized = false;
+
+        function enableAnalytics() {
+            analyticsAllowed = true;
+            if (analyticsInitialized) {
+                window.gtag('consent', 'update', { analytics_storage: 'granted' });
+                return;
+            }
+
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+                window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('consent', 'default', { analytics_storage: 'granted' });
+            window.gtag('config', analyticsMeasurementId);
+
+            const analyticsScript = document.createElement('script');
+            analyticsScript.async = true;
+            analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsMeasurementId}`;
+            document.head.appendChild(analyticsScript);
+            analyticsInitialized = true;
+        }
+
+        function trackAnalyticsEvent(eventName, eventParams) {
+            if (analyticsAllowed && typeof window.gtag === 'function') {
+                window.gtag('event', eventName, eventParams);
+            }
+        }
+
+        function saveCookiePreference(preference) {
+            localStorage.setItem(cookiePreferenceKey, preference);
+            cookieConsentBanner.hidden = true;
+
+            if (preference === 'accepted') {
+                enableAnalytics();
+            } else {
+                analyticsAllowed = false;
+                if (analyticsInitialized) {
+                    window.gtag('consent', 'update', { analytics_storage: 'denied' });
+                }
+            }
+        }
+
+        const savedCookiePreference = localStorage.getItem(cookiePreferenceKey);
+        if (savedCookiePreference === 'accepted') {
+            enableAnalytics();
+        } else if (savedCookiePreference !== 'necessary') {
+            cookieConsentBanner.hidden = false;
+        }
+
+        document.getElementById('cookie-accept-all').addEventListener('click', () => {
+            saveCookiePreference('accepted');
+        });
+        document.getElementById('cookie-accept-necessary').addEventListener('click', () => {
+            saveCookiePreference('necessary');
+        });
+        cookiePreferencesTrigger.addEventListener('click', () => {
+            cookieConsentBanner.hidden = false;
+            document.getElementById('cookie-accept-all').focus();
+        });
+
         // Mobile menu toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -921,7 +1108,7 @@
         });
 
         document.getElementById('whatsapp-contact-link').addEventListener('click', () => {
-            gtag('event', 'whatsapp_click', { placement: 'announcement_bar' });
+            trackAnalyticsEvent('whatsapp_click', { placement: 'announcement_bar' });
         });
 
         // FAQ accordion toggle logic
@@ -960,7 +1147,7 @@
                 `Consenso alla pubblicazione anonima: ${publishConsent}`
             ].join('\n');
 
-            gtag('event', 'whatsapp_click', { placement: 'feedback_form' });
+            trackAnalyticsEvent('whatsapp_click', { placement: 'feedback_form' });
             window.open(`https://wa.me/393914795664?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         }
 
@@ -984,7 +1171,7 @@
                 'Vorrei valutare disponibilità, logistica e condizioni. So che questa richiesta non conferma né blocca la prenotazione.'
             ].join('\n');
 
-            gtag('event', 'whatsapp_click', {
+            trackAnalyticsEvent('whatsapp_click', {
                 placement: 'information_request',
                 equipment
             });
